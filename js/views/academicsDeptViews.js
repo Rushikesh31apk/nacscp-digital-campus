@@ -20,7 +20,6 @@ export function renderAcademicsView(data) {
       tag: 'Academics',
       title: 'Academic Programmes, Research & Calendar',
       subtitle: 'UG, PG, Ph.D. Research Centres, Certificate Courses, Academic Calendar, TLP & Innovation Council (IIC).',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Academics' }],
       sourceUrl: courses.sourceUrl,
     })}
     <section class="section">
@@ -88,7 +87,6 @@ export function renderDepartmentsHubView(data) {
       tag: 'Departments',
       title: 'Academic & Support Departments (19)',
       subtitle: 'Arts, Science, Commerce, Vocational Education (B.Voc.), Central Library, and Physical Education.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Departments' }],
     })}
     <section class="section">
       <div class="container">
@@ -124,12 +122,7 @@ export function renderDepartmentDetailView(data, slug) {
     ${renderPageHero({
       tag: `Department · ${dept.faculty}`,
       title: dept.name,
-      subtitle: `Established: ${dept.established} · ${dept.overview}`,
-      breadcrumbs: [
-        { label: 'Home', href: '#/home' },
-        { label: 'Departments', href: '#/departments' },
-        { label: dept.name },
-      ],
+      subtitle: `${dept.faculty} · Established ${dept.established}. ${dept.overview}`,
       sourceUrl: dept.sourceUrl,
     })}
     <section class="section">

@@ -11,37 +11,27 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-export function renderBreadcrumbs(items) {
-  const list = items
-    .map((item, idx) => {
-      const isLast = idx === items.length - 1;
-      if (isLast) {
-        return `<li class="breadcrumb-item active" aria-current="page">${escapeHtml(item.label)}</li>`;
-      }
-      return `<li class="breadcrumb-item"><a href="${escapeHtml(item.href || '#/home')}">${escapeHtml(item.label)}</a></li>`;
-    })
-    .join('');
-
+/**
+ * Compact page-title section shown at the top of every subpage.
+ * Intentionally has NO breadcrumb trail: just the H1, an optional one-line
+ * description and an optional official-reference link.
+ * (`tag` and `breadcrumbs` are accepted for backwards compatibility but ignored.)
+ */
+export function renderPageHero({ title, subtitle = '', sourceUrl = '' }) {
   return `
-    <nav aria-label="breadcrumb" class="mb-3">
-      <ol class="breadcrumb nacp-breadcrumb mb-0">${list}</ol>
-    </nav>
-  `;
-}
-
-export function renderPageHero({ tag, title, subtitle, breadcrumbs = [], sourceUrl = '' }) {
-  return `
-    <section class="page-hero">
+    <section class="page-hero" aria-labelledby="page-title">
       <div class="container">
-        ${breadcrumbs.length ? renderBreadcrumbs(breadcrumbs) : ''}
-        ${tag ? `<span class="page-hero-tag">${escapeHtml(tag)}</span>` : ''}
-        <h1 class="page-hero-title">${escapeHtml(title)}</h1>
-        ${subtitle ? `<p class="page-hero-sub">${escapeHtml(subtitle)}</p>` : ''}
-        ${
-          sourceUrl
-            ? `<div class="mt-3"><a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="fas fa-external-link-alt me-1"></i>Official College Reference</a></div>`
-            : ''
-        }
+        <div class="page-hero-inner">
+          <div class="page-hero-text">
+            <h1 class="page-hero-title" id="page-title">${escapeHtml(title)}</h1>
+            ${subtitle ? `<p class="page-hero-sub">${escapeHtml(subtitle)}</p>` : ''}
+          </div>
+          ${
+            sourceUrl
+              ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="page-hero-link"><i class="fas fa-external-link-alt"></i>Official reference</a>`
+              : ''
+          }
+        </div>
       </div>
     </section>
   `;

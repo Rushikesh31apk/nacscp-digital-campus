@@ -17,7 +17,6 @@ export function renderNoticesView(data) {
       tag: 'Updates & Downloads',
       title: 'Notices, Campus Events & Official Documents',
       subtitle: 'Active academic announcements, annual institutional programmes, and verified PDFs.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Notices & Downloads' }],
     })}
     <section class="section">
       <div class="container">
@@ -59,7 +58,6 @@ export function renderAlumniView(data) {
       tag: 'Alumni',
       title: 'Maji Vidhyarthi Sangh (Alumni Association)',
       subtitle: 'Connecting former students with New Arts, Commerce and Science College, Parner.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Alumni' }],
     })}
     <section class="section">
       <div class="container">
@@ -159,7 +157,6 @@ export function renderContactView(data) {
       tag: 'Contact & Statutory',
       title: 'Contact Us, RTI, Tenders & FAQ',
       subtitle: 'Official campus contact channels, Right to Information (RTI), tenders, and frequently asked questions.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Contact & FAQ' }],
       sourceUrl: contact.officialWebsite,
     })}
     <section class="section">
@@ -209,7 +206,6 @@ export function renderSearchView(initialQuery = '') {
       tag: 'Website Discovery',
       title: 'Search NACSCP Digital Campus',
       subtitle: 'Search across college pages, 19 departments, staff directory, courses, notices, and official documents.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Search' }],
     })}
     <section class="section">
       <div class="container">
@@ -297,7 +293,6 @@ export function renderSitemapView(data) {
       tag: 'Navigation',
       title: 'Website Sitemap',
       subtitle: 'Complete index of pages and departments in NACSCP Digital Campus.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Sitemap' }],
     })}
     <section class="section">
       <div class="container">
@@ -354,7 +349,6 @@ export function renderPolicyView(type) {
       subtitle: isPrivacy
         ? 'How NACSCP Digital Campus and ATHEN handle visitor interactions.'
         : 'Our commitment to an accessible digital campus experience.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: isPrivacy ? 'Privacy Policy' : 'Accessibility Statement' }],
     })}
     <section class="section">
       <div class="container">
@@ -376,7 +370,6 @@ export function renderNotFoundView(route) {
       tag: '404',
       title: 'Page Not Found',
       subtitle: `The requested section "${route}" could not be found.`,
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Not Found' }],
     })}
     <section class="section">
       <div class="container text-center">

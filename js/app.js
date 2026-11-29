@@ -103,20 +103,72 @@ function populateTicker(noticesData) {
   track.innerHTML = tickerHtml + tickerHtml;
 }
 
+function closeOpenDropdowns() {
+  if (!window.bootstrap?.Dropdown) return;
+  document.querySelectorAll('#navbarNav .dropdown-toggle.show').forEach((toggle) => {
+    window.bootstrap.Dropdown.getOrCreateInstance(toggle).hide();
+  });
+}
+
 function closeMobileMenu() {
   const navCollapse = document.getElementById('navbarNav');
   if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap?.Collapse) {
-    const instance = window.bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false });
-    instance.hide();
+    window.bootstrap.Collapse.getOrCreateInstance(navCollapse, { toggle: false }).hide();
   }
+  closeOpenDropdowns();
+}
+
+/** Mobile menu behaviour: close after choosing a page, on outside tap, and on Escape. */
+function initNavBehaviour() {
+  const navCollapse = document.getElementById('navbarNav');
+  if (!navCollapse) return;
+
+  navCollapse.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href], .js-close-nav');
+    if (!link || link.classList.contains('dropdown-toggle')) return;
+    closeMobileMenu();
+  });
+
+  navCollapse.addEventListener('show.bs.collapse', () => document.body.classList.add('nav-open'));
+  navCollapse.addEventListener('hide.bs.collapse', () => document.body.classList.remove('nav-open'));
+  navCollapse.addEventListener('hidden.bs.collapse', closeOpenDropdowns);
+
+  document.addEventListener('click', (event) => {
+    if (!navCollapse.classList.contains('show')) return;
+    if (!event.target.closest('#mainNav')) closeMobileMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMobileMenu();
+  });
 }
 
 function updateActiveNav(path) {
-  document.querySelectorAll('#navbarNav .nav-link').forEach((el) => {
-    const href = el.getAttribute('href') || '';
-    const isHome = path === 'home' && href === '#/home';
-    el.classList.toggle('active', isHome);
+  const target = `#/${path || 'home'}`;
+  const items = [...document.querySelectorAll('#navbarNav .navbar-nav > .nav-item')];
+  const toggleOf = (item) => item.querySelector(':scope > .nav-link');
+  const linksOf = (item) => [...item.querySelectorAll('.dropdown-item')];
+
+  document.querySelectorAll('#navbarNav .nav-link, #navbarNav .dropdown-item').forEach((el) => {
+    el.classList.remove('active');
+    el.removeAttribute('aria-current');
   });
+
+  // Department detail pages belong to the Departments menu
+  const effective = path.startsWith('department/') ? '#/departments' : target;
+
+  // 1) A top-level item whose own link is this page; 2) otherwise the first menu containing it
+  const owner =
+    items.find((item) => toggleOf(item)?.getAttribute('href') === effective) ||
+    items.find((item) => linksOf(item).some((a) => a.getAttribute('href') === effective));
+  if (!owner) return;
+
+  toggleOf(owner)?.classList.add('active');
+  const exactChild = linksOf(owner).find((a) => a.getAttribute('href') === target);
+  if (exactChild) {
+    exactChild.classList.add('active');
+    exactChild.setAttribute('aria-current', 'page');
+  }
 }
 
 async function renderCurrentRoute(data) {
@@ -218,6 +270,8 @@ async function bootstrap() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  initNavBehaviour();
 
   // Mount ATHEN globally on every page
   initAthenWidget();

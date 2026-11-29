@@ -14,7 +14,6 @@ export function renderAboutInstitutionView(data) {
       tag: 'About Us',
       title: parent.name,
       subtitle: 'Parent educational trust established in 1918 to uplift rural and socio-economically deprived learners.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'About Institution' }],
     })}
     <section class="section">
       <div class="container">
@@ -48,7 +47,6 @@ export function renderAboutCollegeView(data) {
       tag: 'About Us',
       title: college.officialName,
       subtitle: `Established in ${college.established} · Affiliated to ${college.affiliation}`,
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'About College' }],
       sourceUrl: 'https://newartscollegeparner.edu.in/',
     })}
     <section class="section">
@@ -107,7 +105,6 @@ export function renderVisionMissionView(data) {
       tag: 'About Us',
       title: 'Vision, Mission & Objectives',
       subtitle: 'Guiding principles driving New Arts, Commerce and Science College, Parner.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'Vision & Mission' }],
     })}
     <section class="section">
       <div class="container">
@@ -156,7 +153,6 @@ export function renderPerspectivePlanView(data) {
       tag: 'About Us',
       title: 'Perspective Plan',
       subtitle: 'Strategic institutional development roadmap aligned with IQAC and NEP-2020.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'Perspective Plan' }],
       sourceUrl: 'https://newartscollegeparner.edu.in/aqar-and-ssr/',
     })}
     <section class="section">
@@ -193,7 +189,6 @@ export function renderOrganogramView(data) {
       tag: 'About Us',
       title: 'Institutional Organogram',
       subtitle: 'Participatory governance structure of New Arts, Commerce and Science College, Parner.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'Organogram' }],
     })}
     <section class="section">
       <div class="container">
@@ -227,7 +222,6 @@ export function renderRusaView(data) {
       tag: 'About Us',
       title: 'RUSA — Rashtriya Uchchatar Shiksha Abhiyan',
       subtitle: 'Centrally Sponsored Scheme supporting higher education infrastructure and quality.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'RUSA' }],
       sourceUrl: college.rusa.sourceUrl,
     })}
     <section class="section">
@@ -263,7 +257,6 @@ export function renderInfrastructureView(data) {
       tag: 'About Us',
       title: 'Campus Infrastructure & Facilities',
       subtitle: `${college.campusAreaAcres} acres of modern academic buildings, laboratories, library, hostels, and green spaces.`,
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'Infrastructure' }],
     })}
     <section class="section">
       <div class="container">
@@ -312,7 +305,6 @@ export function renderGalleryView(data) {
       tag: 'About Us',
       title: 'Campus Photo Gallery',
       subtitle: 'Glimpses of New Arts, Commerce and Science College, Parner.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'About Us' }, { label: 'Gallery' }],
     })}
     <section class="section">
       <div class="container">

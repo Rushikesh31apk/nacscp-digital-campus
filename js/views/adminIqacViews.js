@@ -18,7 +18,6 @@ export function renderAdministrationView(data) {
       tag: 'Administration',
       title: 'Governance, Leadership & Statutory Bodies',
       subtitle: 'Principal Desk, Vice-Principal Desk, CDC, Statutory Cells, Committees, Code of Conduct & Finance.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Administration' }],
       sourceUrl: principal.sourceUrl,
     })}
     <section class="section">
@@ -129,7 +128,6 @@ export function renderStaffDirectoryView(data) {
       tag: 'Administration',
       title: 'Teaching & Administrative Staff Directory',
       subtitle: `Published official directory (${teaching.length} teaching and ${admin.length} administrative entries).`,
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Administration', href: '#/administration' }, { label: 'Staff Directory' }],
       sourceUrl: staff.teaching_source,
     })}
     <section class="section">
@@ -205,7 +203,6 @@ export function renderIqacView(data) {
       tag: 'IQAC & NAAC',
       title: 'Internal Quality Assurance Cell (IQAC) & NAAC',
       subtitle: `Established ${college.iqac.established} · Accredited with NAAC ${college.naac.currentGrade} (${college.naac.currentCgpa} CGPA, Cycle ${college.naac.currentCycle})`,
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'IQAC & NAAC' }],
       sourceUrl: college.naac.sourceUrl,
     })}
     <section class="section">

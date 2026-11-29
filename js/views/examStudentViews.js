@@ -16,7 +16,6 @@ export function renderExaminationView(data) {
       tag: 'Examination',
       title: 'Examination Cell & Evaluation',
       subtitle: 'Schedules, internal evaluation, Savitribai Phule Pune University exams, policy, previous papers & grievances.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Examination' }],
       sourceUrl: 'https://newartscollegeparner.edu.in/',
     })}
     <section class="section">
@@ -63,7 +62,6 @@ export function renderStudentsCornerView(data) {
       tag: 'Students Corner',
       title: 'Admissions 2026-27 & Student Support',
       subtitle: 'Vriddhi online portal, ABC ID, Scholarships, Hostels, Deeksharambh, Earn & Learn, Magazine Chetana & Competitive Exams.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Students Corner' }],
       sourceUrl: adm.pageUrl,
     })}
     <section class="section">
@@ -145,7 +143,6 @@ export function renderFeesView(data) {
       tag: 'Fees 2026-27',
       title: 'Official UG & PG Fee Charts (2026-27)',
       subtitle: 'Transcribed directly from the official college 2026-27 UG and PG PDF fee charts.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Students Corner', href: '#/students' }, { label: 'Fees 2026-27' }],
       sourceUrl: fees.ug_source,
     })}
     <section class="section">
@@ -226,7 +223,6 @@ export function renderPlacementView(data) {
       tag: 'Students Corner',
       title: placement.cellName,
       subtitle: 'Career guidance, employability skills, and placement coordination.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Students Corner', href: '#/students' }, { label: 'Placement Cell' }],
       sourceUrl: placement.sourceUrl,
     })}
     <section class="section">
@@ -252,7 +248,6 @@ export function renderExtensionView(data) {
       tag: 'Extension & Support',
       title: 'NSS, NCC, Women Empowerment & Student Welfare',
       subtitle: 'Community service, discipline, health awareness, and holistic social engagement.',
-      breadcrumbs: [{ label: 'Home', href: '#/home' }, { label: 'Extension' }],
     })}
     <section class="section">
       <div class="container">
