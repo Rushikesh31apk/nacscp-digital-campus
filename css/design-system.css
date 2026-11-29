@@ -1867,6 +1867,7 @@ main { min-height: 60vh; }
 }
 [data-bs-theme="dark"] .cta-section { background: linear-gradient(135deg, #7a3000 0%, #b84400 55%, #d9611a 100%); }
 
+
 /* Footer, floating assistant */
 [data-bs-theme="dark"] .footer { background: #06141b; }
 [data-bs-theme="dark"] .athen-panel { background: var(--card); border-color: var(--line); }
